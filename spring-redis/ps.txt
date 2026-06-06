@@ -1,0 +1,8 @@
+NAME                    IMAGE                             COMMAND                  SERVICE          CREATED         STATUS                   PORTS
+grafana                 grafana/grafana:latest            "/run.sh"                grafana          9 minutes ago   Up 9 minutes             0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+pgadmin                 dpage/pgadmin4:latest             "/entrypoint.sh"         pgadmin          9 minutes ago   Up 6 minutes             443/tcp, 0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+prometheus              prom/prometheus:latest            "/bin/prometheus --c…"   prometheus       9 minutes ago   Up 9 minutes             0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
+redis-exporter          oliver006/redis_exporter:latest   "/redis_exporter --r…"   redis-exporter   9 minutes ago   Up 9 minutes             0.0.0.0:9121->9121/tcp, [::]:9121->9121/tcp
+spring-redis-postgres   postgres:15-alpine                "docker-entrypoint.s…"   postgres         7 minutes ago   Up 7 minutes (healthy)   5432/tcp
+spring-redis-stack      redis/redis-stack-server:latest   "/entrypoint.sh"         redis            9 minutes ago   Up 9 minutes (healthy)   0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp, 0.0.0.0:8001->8001/tcp, [::]:8001->8001/tcp
+spring-redisinsight     redis/redisinsight:latest         "./docker-entry.sh n…"   redisinsight     9 minutes ago   Up 9 minutes             5540/tcp, 0.0.0.0:5544->5544/tcp, [::]:5544->5544/tcp
