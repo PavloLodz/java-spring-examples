@@ -1,10 +1,15 @@
 # Maven
 target/
 !.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
 
 # IntelliJ
 .idea/
 *.iml
+
+.vscode/
+*.swp
 
 # OS
 .DS_Store
