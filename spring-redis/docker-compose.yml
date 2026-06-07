@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:15-alpine
+    image: postgres:15.10-alpine
     container_name: spring-redis-postgres
     environment:
       POSTGRES_DB: redislearn
@@ -17,11 +17,11 @@ services:
       - "5432:5432"
 
   redis:
-    image: redis/redis-stack-server:latest
+    image: redis/redis-stack-server:7.4.0
     container_name: spring-redis-stack
     ports:
       - "6379:6379"
-      # - "8001:8001"     # Commented out - often unstable
+      # - "8001:8001"   # Built-in RedisInsight (unstable in some environments)
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -29,7 +29,7 @@ services:
       retries: 5
 
   redisinsight:
-    image: redis/redisinsight:latest
+    image: redis/redisinsight:2.62
     container_name: spring-redisinsight
     ports:
       - "5540:5540"
@@ -42,7 +42,7 @@ services:
     restart: unless-stopped
 
   redis-exporter:
-    image: oliver006/redis_exporter:latest
+    image: oliver006/redis_exporter:v1.67.0
     container_name: redis-exporter
     ports:
       - "9121:9121"
@@ -52,7 +52,7 @@ services:
         condition: service_healthy
 
   prometheus:
-    image: prom/prometheus:latest
+    image: prom/prometheus:v3.1.0
     container_name: prometheus
     ports:
       - "9090:9090"
@@ -62,7 +62,7 @@ services:
       - redis-exporter
 
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:11.1.0
     container_name: grafana
     ports:
       - "3000:3000"
@@ -72,7 +72,7 @@ services:
       - prometheus
 
   pgadmin:
-    image: dpage/pgadmin4:latest
+    image: dpage/pgadmin4:9.1
     container_name: pgadmin
     environment:
       PGADMIN_DEFAULT_EMAIL: admin@ldz.pl
