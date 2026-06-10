@@ -25,7 +25,3 @@ Access:
 - pgAdmin: http://localhost:8085
 ```
 
-http://localhost:5540   ← Main RedisInsight
-http://localhost:3000   ← Grafana (already works)
-http://localhost:8085   ← pgAdmin
-- Prometheus: http://localhost:9090
